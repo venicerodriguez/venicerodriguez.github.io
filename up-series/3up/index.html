@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1430"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="3UP">
+<title>3UP</title>
+<style>html,body{margin:0;height:100%;background:#0b1430;color:#f5eaff;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
+.w[hidden],.c p[hidden],.b[hidden]{display:none}.c{max-width:430px}.m{font-size:54px;line-height:1}
+.c h1{font:700 24px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.08em;margin:12px 0 6px;color:#8e24aa}.c p{margin:8px 0}.s{font-size:15px}
+.b{display:inline-block;margin-top:16px;padding:12px 26px;border-radius:14px;border:0;background:#8e24aa;color:#0b1430;font:700 16px system-ui,sans-serif;cursor:pointer}
+#fmP{display:block;margin-top:8px;font-size:14px;opacity:.75;min-height:1.5em}#fmQ{margin-top:18px}#fmQ[hidden]{display:none}
+#fmI{width:100%;box-sizing:border-box;margin-top:4px;padding:12px;border-radius:12px;border:1px solid #8e24aa;background:transparent;color:inherit;font:15px system-ui,sans-serif}</style></head>
+<body><div class="w" id="fmW"><div class="c"><div class="m">⭐</div><h1>3UP</h1><p>Opening…</p><span id="fmP"></span></div></div>
+<div class="w" id="fmL" hidden><div class="c"><div class="m">🔒</div><h1>3UP</h1>
+<p id="fmK">This is a teacher's own tool.<br>It opens with its code.</p>
+<p id="fmO" class="s" hidden>The key on this device is old. Type the code.</p>
+<p id="fmB" class="s" hidden>Please update this device's browser (Chrome or Safari), then open this page again.</p>
+<p id="fmN" class="s" hidden>No connection. Connect to the internet, then try again.</p>
+<button class="b" id="fmR" type="button" hidden>Try again</button>
+<div id="fmQ"><input id="fmI" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Code" aria-label="Code"><button class="b" id="fmG" type="button">Open</button><p id="fmX" class="s" hidden></p></div></div></div>
+<script>/* the door: this site is a family's own. Its page is sealed in a/ and opens with the key after "#k=" of the Family Link.
+   The key is kept on this device and never goes to the website. */
+(function(){var D=document,W=window,SITE="3up",N="UP_3UP",h=location.hash||"",m=/[#&]k=([A-Za-z0-9_-]{43})(?=&|$)/.exec(h),k=null,MAN=null,bad=false;
+function $(i){return D.getElementById(i)}
+function S(v){try{if(v===null)localStorage.removeItem(N);else if(v)localStorage.setItem(N,v);return localStorage.getItem(N)}catch(e){return v||null}}
+if(m){k=m[1];S(k);var r=h.slice(0,m.index)+h.slice(m.index+m[0].length);r=r.replace(/^#?&/,"#");if(r==="#")r="";try{history.replaceState(null,"",location.pathname+location.search+r)}catch(e){}}else k=S();
+function lock(w){$("fmW").hidden=true;$("fmL").hidden=false;if(w){$(w).hidden=false;if(w!=="fmO"){$("fmK").hidden=true;$("fmQ").hidden=true}if(w==="fmN"){$("fmR").hidden=false;$("fmR").onclick=function(){location.reload()}}}}
+/* the door keeps itself on the device (sw.js): after the first opening the site opens with no connection, and Chrome can install it */
+try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
+/* (her word of 28 Nov, 16:04: no long link) the door opens with the short Family Code, typed once on a device: the code opens the site's key,
+   which is kept sealed under it in a/k.json (PBKDF2, a million rounds); the key then stays on the device as before. A whole Family Link pasted
+   here still opens it too. */
+function ucode(v){v=(v||"").toLowerCase().replace(/[^a-z0-9]/g,"");if(v.length<6||!(W.crypto&&crypto.subtle&&W.TextEncoder))return Promise.reject(new Error("code"));
+ return fetch("a/k.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("net");return r.json()},function(){throw new Error("net")}).then(function(j){var te=new TextEncoder(),d=u8(j.d);
+  return crypto.subtle.importKey("raw",te.encode(v),"PBKDF2",false,["deriveKey"]).then(function(b){return crypto.subtle.deriveKey({name:"PBKDF2",salt:u8(j.s),iterations:j.n,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"])})
+   .then(function(kk){return crypto.subtle.decrypt({name:"AES-GCM",iv:d.subarray(0,12),additionalData:te.encode("FAMCODE|"+SITE)},kk,d.subarray(12))})
+   .then(function(p){var a=new Uint8Array(p),t="";for(var i=0;i<a.length;i++)t+=String.fromCharCode(a[i]);return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")},function(){throw new Error("code")})})}
+function say(t){$("fmX").textContent=t;$("fmX").hidden=!t}
+$("fmG").onclick=function(){var v=$("fmI").value||"",x=/k=([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/.exec(v)||/^\s*([A-Za-z0-9_-]{43})\s*$/.exec(v);say("");
+ if(x){S(x[1]);location.reload();return}
+ $("fmG").disabled=true;say("Opening…");ucode(v).then(function(k2){S(k2);location.reload()},function(e){$("fmG").disabled=false;say(e&&e.message==="net"?"No connection. Connect to the internet, then try again.":"That is not the code.")})};
+$("fmI").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();$("fmG").click()}};
+/* the Family Link tapped while this door is already open: only the part after "#" changes, so the door opens itself again */
+W.addEventListener("hashchange",function(){if(/[#&]k=[A-Za-z0-9_-]{43}(&|$)/.test(location.hash))location.reload()});
+if(!k){lock();return}
+if(!(W.crypto&&crypto.subtle&&W.DecompressionStream&&W.TextEncoder&&W.Response&&W.fetch&&W.Blob)){lock("fmB");return}
+function u8(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+var KEY=crypto.subtle.importKey("raw",u8(k.replace(/-/g,"+").replace(/_/g,"/")+"="),"AES-GCM",false,["decrypt"]),TE=new TextEncoder();
+/* a part is kept on the device under its own mark (a/<name>?h=<mark>): a part that did not change is never fetched again */
+function store(){try{return (W.caches&&caches.open)?caches.open("fam-"+SITE).catch(function(){return null}):Promise.resolve(null)}catch(e){return Promise.resolve(null)}}
+function pth(f){return typeof f==="string"?"a/"+f+"?h="+MAN.v:"a/"+f[0]+"?h="+f[1]}
+function get(f){var u=pth(f);return store().then(function(c){
+  function net(){return fetch(u).then(function(r){if(!r.ok)throw new Error("net");if(c){try{c.put(u,r.clone()).catch(function(){})}catch(e){}}return r.arrayBuffer()},function(){throw new Error("net")})}
+  if(!c)return net();return c.match(u).then(function(r){return r?r.arrayBuffer():net()},net)})}
+function open1(f){var name=typeof f==="string"?f:f[0];return Promise.all([KEY,get(f)]).then(function(a){var b=new Uint8Array(a[1]);
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b.subarray(0,12),additionalData:TE.encode("FAM|"+SITE+"|"+name)},a[0],b.subarray(12)).catch(function(e){bad=true;throw e})})}
+function all(files,step){var out=[],i=0;function nx(){if(i>=files.length)return out;return open1(files[i]).then(function(p){out.push(p);i++;if(step)step(i,files.length);return nx()})}return Promise.resolve().then(nx)}
+function unz(b){return new Response(new Response(b).body.pipeThrough(new DecompressionStream("gzip")))}
+function man(){var ctl=W.AbortController?new AbortController():null,tm=setTimeout(function(){try{if(ctl)ctl.abort()}catch(e){}},7000);
+ return fetch("a/m.json?t="+Date.now(),ctl?{cache:"no-store",signal:ctl.signal}:{cache:"no-store"}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json()}).then(function(j){try{localStorage.setItem(N+"_M",JSON.stringify(j))}catch(e){}return j},
+  function(){clearTimeout(tm);var j=null;try{j=JSON.parse(localStorage.getItem(N+"_M"))}catch(e){}if(!j||!j.page)throw new Error("net");return j})}
+W.FAMWEB={site:SITE,v:"",
+ part:function(n){var p=MAN&&MAN.parts&&MAN.parts[n];if(!p)return Promise.reject(new Error("file"));
+  return all(p.f).then(function(a){var b=new Blob(a,{type:p.t});return p.z?unz(b).blob().then(function(x){return new Blob([x],{type:p.t})}):b}).then(function(b){return URL.createObjectURL(b)})},
+ text:function(f){return fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""},function(){return ""})}};
+man().then(function(j){MAN=j;W.FAMWEB.v=j.v;return all(j.page,function(i,n){$("fmP").textContent=i+" of "+n})})
+ .then(function(a){return unz(new Blob(a)).text()})
+ .then(function(t){try{if(W.caches){caches.keys().then(function(ks){ks.forEach(function(x){if(x.indexOf("fam-"+SITE+"-")===0)caches.delete(x)})});      /* the stores of the first issue */
+   var keep={};MAN.page.forEach(function(f){keep[pth(f)]=1});Object.keys(MAN.parts||{}).forEach(function(n){MAN.parts[n].f.forEach(function(f){keep[pth(f)]=1})});
+   store().then(function(c){if(c)c.keys().then(function(rs){rs.forEach(function(q){var i=q.url.lastIndexOf("/a/");if(i<0||!keep[q.url.slice(i+1)])c.delete(q)})})})}}catch(e){}
+   D.open();D.write(t);D.close()},
+  function(e){if(bad){S(null);lock("fmO")}else lock(e&&e.message==="net"?"fmN":"fmB")})})();
+</script></body></html>
