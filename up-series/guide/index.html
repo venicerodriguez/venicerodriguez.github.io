@@ -8,33 +8,205 @@ h1{margin:0;font-size:clamp(25px,7vw,38px);line-height:1.12;letter-spacing:.2px}
 main{max-width:1240px;margin:0 auto;padding:0 12px 20px;display:grid;gap:16px}
 .film{position:relative;aspect-ratio:16/9;border:2px solid #14213d;border-radius:16px;overflow:hidden;background:#14213d;box-shadow:0 10px 26px rgba(20,33,61,.18)}.film video{display:block;width:100%;height:100%;object-fit:contain;background:#14213d}
 .film .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:3px solid #14213d;background:linear-gradient(#b6e35a,#4fae3c);display:grid;place-items:center;box-shadow:0 6px 18px rgba(20,33,61,.35)}.play svg{width:40px;height:40px;margin-left:6px}.film .play[hidden]{display:none}
-.now{display:flex;justify-content:center;margin-top:12px}
+.nt{margin:10px 0 0;text-align:center;font-weight:700}.nt[hidden]{display:none}.now{display:flex;justify-content:center;margin-top:12px}
 .sub{display:flex;align-items:center;gap:8px}.sub b{font-size:16px}.seg{display:flex;gap:6px}.seg button{min-height:46px;padding:0 13px;border:2px solid #14213d;border-radius:12px;background:#fff;font-weight:700;font-size:16px}.seg button[aria-pressed=true]{background:#14213d;color:#fff}.seg button[aria-pressed=true]:before{content:"";display:inline-block;width:14px;height:10px;margin-right:7px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(2px,-3px)}
 ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;justify-items:start;align-content:start}ol li{width:calc(64% + var(--i)*6%)}
 .ch{width:100%;min-height:58px;display:flex;align-items:center;gap:10px;padding:5px 12px 5px 7px;border:2px solid #14213d;border-radius:14px;background:#fff;text-align:left;font-weight:700;font-size:17px;line-height:1.15;transition:background .2s,color .2s}.ch svg{width:44px;height:44px;flex:none}.ch svg text{font:700 25px "Andika KX",Andika,sans-serif;fill:#14213d}.ch .nm{flex:1}.ch .tm{font-weight:400;font-size:15px;font-variant-numeric:tabular-nums}.ch[aria-current=true]{background:#14213d;color:#fff}
 .ch.ok .tm{width:26px;height:26px;border-radius:50%;background:#157f3d;color:transparent;font-size:0;position:relative;flex:none}.ch.ok .tm:after{content:"";position:absolute;left:7px;top:7px;width:12px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg)}
-.vp{margin-top:6px;width:100%}.vp .ch{border-color:#d4a84b;padding-left:14px}.vp .ch[aria-current=true]{border-color:#14213d}
+.vp{margin-top:6px;width:100%;display:grid;gap:8px}.vp .ch{border-color:#d4a84b;padding-left:14px}.vp .ch[aria-current=true]{border-color:#14213d}
 footer{text-align:center;font-size:14px;color:#46536e;padding:6px 12px 22px}
 video::cue{font-family:"Andika KX",Andika,sans-serif;background:rgba(10,18,38,.78);color:#fff}
 @media(max-width:899px){video::cue{font-size:16px}}
 @media(max-width:380px){.sub{gap:6px}.sub b{font-size:15px}.seg{gap:5px}.seg button{padding:0 10px;font-size:15px}}
 @media(min-width:900px){main{grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr);gap:26px;padding:4px 28px 18px;align-items:start}header{padding:10px 12px 14px}.go img{width:52px}h1{font-size:32px}.ch{min-height:56px}}
-@media(prefers-reduced-motion:reduce){.go img{animation:none}}</style></head>
+@media(prefers-reduced-motion:reduce){.go img{animation:none}}
+.in header,.in footer{display:none}.in main{padding-top:8px}</style><script>if(window!==parent)document.documentElement.className="in"</script></head>
 <body><header><ul class="go" aria-label="KUP to 6UP"><li style="--i:0"><img src="kup.webp" alt="KUP" width="64" height="64"></li><li style="--i:1"><img src="1up.webp" alt="1UP" width="64" height="64"></li><li style="--i:2"><img src="2up.webp" alt="2UP" width="64" height="64"></li><li style="--i:3"><img src="3up.webp" alt="3UP" width="64" height="64"></li><li style="--i:4"><img src="4up.webp" alt="4UP" width="64" height="64"></li><li style="--i:5"><img src="5up.webp" alt="5UP" width="64" height="64"></li><li style="--i:6"><img src="6up.webp" alt="6UP" width="64" height="64"></li></ul><h1>UP Series User Guide</h1></header>
-<main><section><div class="film"><video id="v" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture></video><button type="button" class="play" id="p" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2v17.6c0 .9 1 1.5 1.8 1L20.6 13c.7-.5.7-1.5 0-2L6.8 2.2C6 1.7 5 2.300 5 3.200z" fill="#fff" stroke="#14213d" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div><div class="now"><div class="sub" role="group" aria-label="Subtitles"><b>Subtitles</b><div class="seg"><button type="button" data-s="off">Off</button><button type="button" data-s="en">English</button><button type="button" data-s="fil">Filipino</button></div></div></div></section>
-<section><ol><li style="--i:0"><button type="button" class="ch" data-i="0"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">1</text></svg><span class="nm">Open your level</span><span class="tm">0:38</span></button></li><li style="--i:1"><button type="button" class="ch" data-i="1"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">2</text></svg><span class="nm">Class and days</span><span class="tm">0:43</span></button></li><li style="--i:2"><button type="button" class="ch" data-i="2"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">3</text></svg><span class="nm">School and signatures</span><span class="tm">0:39</span></button></li><li style="--i:3"><button type="button" class="ch" data-i="3"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">4</text></svg><span class="nm">Your own items</span><span class="tm">0:37</span></button></li><li style="--i:4"><button type="button" class="ch" data-i="4"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">5</text></svg><span class="nm">The first pupil</span><span class="tm">0:47</span></button></li><li style="--i:5"><button type="button" class="ch" data-i="5"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">6</text></svg><span class="nm">Certificates that day</span><span class="tm">0:38</span></button></li><li style="--i:6"><button type="button" class="ch" data-i="6"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">7</text></svg><span class="nm">Reteach, print, back up</span><span class="tm">0:46</span></button></li></ol><div class="vp"><button type="button" class="ch" data-i="7"><span class="nm">Video Presentation</span><span class="tm">2:05</span></button></div></section></main>
+<main><section><div class="film"><video id="v" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture></video><button type="button" class="play" id="p" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2v17.6c0 .9 1 1.5 1.8 1L20.6 13c.7-.5.7-1.5 0-2L6.8 2.2C6 1.7 5 2.300 5 3.200z" fill="#fff" stroke="#14213d" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div><p class="nt" role="status" hidden>This film needs the internet.</p><div class="now"><div class="sub" role="group" aria-label="Subtitles"><b>Subtitles</b><div class="seg"><button type="button" data-s="off">Off</button><button type="button" data-s="en">English</button><button type="button" data-s="fil">Filipino</button></div></div></div></section>
+<section><ol><li style="--i:0"><button type="button" class="ch" data-i="0"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">1</text></svg><span class="nm">Open your level</span><span class="tm">0:38</span></button></li><li style="--i:1"><button type="button" class="ch" data-i="1"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">2</text></svg><span class="nm">Class and days</span><span class="tm">0:43</span></button></li><li style="--i:2"><button type="button" class="ch" data-i="2"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">3</text></svg><span class="nm">School and signatures</span><span class="tm">0:39</span></button></li><li style="--i:3"><button type="button" class="ch" data-i="3"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">4</text></svg><span class="nm">Your own items</span><span class="tm">0:37</span></button></li><li style="--i:4"><button type="button" class="ch" data-i="4"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">5</text></svg><span class="nm">The first pupil</span><span class="tm">0:47</span></button></li><li style="--i:5"><button type="button" class="ch" data-i="5"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">6</text></svg><span class="nm">Certificates that day</span><span class="tm">0:38</span></button></li><li style="--i:6"><button type="button" class="ch" data-i="6"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5.500c1.500 0 2.800.8 3.500 2.200l5.700 11.600 12.800 1.900c3.200.5 4.500 4.400 2.200 6.700l-9.300 9 2.200 12.800c.5 3.200-2.800 5.600-5.700 4.100L30 47.800l-11.400 6c-2.900 1.500-6.200-.9-5.700-4.100l2.200-12.800-9.300-9c-2.300-2.300-1-6.200 2.200-6.700l12.800-1.900 5.700-11.600c.7-1.400 2-2.200 3.500-2.200z" fill="#ffc62e" stroke="#14213d" stroke-width="2.600" stroke-linejoin="round"/><text x="30" y="39.500" text-anchor="middle">7</text></svg><span class="nm">Reteach, print, back up</span><span class="tm">0:46</span></button></li></ol><div class="vp"><button type="button" class="ch" data-i="7"><span class="nm">Video Presentation</span><span class="tm">2:05</span></button><button type="button" class="ch" data-i="8"><span class="nm">Advertisement</span><span class="tm">0:30</span></button></div></section></main>
 <footer>© 2026 Venice D. Rodriguez. All rights reserved.</footer>
-<script>(function(){var L=[{"k": "1", "n": "Open your level"}, {"k": "2", "n": "Class and days"}, {"k": "3", "n": "School and signatures"}, {"k": "4", "n": "Your own items"}, {"k": "5", "n": "The first pupil"}, {"k": "6", "n": "Certificates that day"}, {"k": "7", "n": "Reteach, print, back up"}, {"k": "p", "n": "Video Presentation"}],D=document,v=D.getElementById('v'),p=D.getElementById('p'),K='up-guide',S={d:{},s:'off'},i=0;
+<script>window.KXGUARD = { leave: false };</script>
+<script>/* kxguard.js
+   The page shows nothing while a capture key is down or the window is left.
+   Put it in the top page. It finds the frames of the same site by itself.
+   window.KXGUARD = { leave: false } keeps the page on when the window is left. */
+(function () {
+  'use strict';
+  // In a frame of the same site there is nothing to do: the top page does it.
+  try { if (window.top !== window && window.top.document) return; } catch (e) {}
+  if (window.kxguardOn) return;
+  window.kxguardOn = true;
+
+  var WAIT = 700;    // the page comes back this long after all is calm
+  var LOST = 10;     // waits with no word from a plain key: its keyup was lost
+  var MODS = ['meta', 'control', 'shift', 'alt'];
+  var CSS = '@media screen{html.kxblank,html.kxblank *{visibility:hidden!important}}';
+  var on = false, held = {}, timer = 0, silent = 0, seen = null;
+
+  // An error in here must never reach the page.
+  function safe(fn) {
+    return function (e) { try { fn(e); } catch (x) {} };
+  }
+
+  function leave() {
+    var g = window.KXGUARD;
+    return !(g && g.leave === false);
+  }
+  // The device's own picker of a date, a time, a file or a list takes the focus too: nobody has left.
+  function picking() {
+    var a = document.activeElement;
+    try { while (a && a.tagName === 'IFRAME' && a.contentDocument) a = a.contentDocument.activeElement; } catch (e) {}
+    return !!a && (a.tagName === 'SELECT' || (a.tagName === 'INPUT' && /^(date|time|month|week|datetime-local|file|color)$/.test(a.type)));
+  }
+  function away() { return document.hidden || (!document.hasFocus() && !picking()); }
+  function calm() { return !Object.keys(held).length && !(leave() && away()); }
+
+  // Puts the page as "on" says: one style in the head, one class on html.
+  function put() {
+    var s = document.getElementById('kxguard');
+    if (!s) {
+      s = document.createElement('style');
+      s.id = 'kxguard';
+      s.textContent = CSS;
+      (document.head || document.documentElement).appendChild(s);
+    }
+    var c = document.documentElement.classList;
+    if (c.contains('kxblank') !== on) c.toggle('kxblank', on);
+  }
+  function hide() {
+    on = true;
+    put();
+    count();
+  }
+
+  // The wait starts again at each call. It must be calm at both ends of it.
+  // While the page is blank this never stops, so a lost event cannot hold it.
+  function count() {
+    clearTimeout(timer);
+    if (!on) return;
+    var was = calm();
+    timer = setTimeout(safe(function () {
+      if (was && calm()) { on = false; put(); return; }
+      if (++silent >= LOST && !MODS.some(function (m) { return held[m]; })) held = {};
+      count();
+    }), WAIT);
+  }
+
+  function name(e) {
+    var k = String(e.key || '').toLowerCase(), c = String(e.code || '').toLowerCase();
+    if (k === 'os' || /^(meta|os)(left|right)$/.test(c)) return 'meta';
+    if (k === 'printscreen' || c === 'printscreen') return 'printscreen';
+    return MODS.indexOf(k) < 0 ? c || k : k;
+  }
+  // The event itself says if Ctrl, Shift, Alt or Command is down.
+  function flags(e) {
+    MODS.forEach(function (m) {
+      if (e[m === 'control' ? 'ctrlKey' : m + 'Key']) held[m] = 1;
+      else delete held[m];
+    });
+  }
+
+  var down = safe(function (e) {
+    var n = name(e);
+    silent = 0;
+    flags(e);
+    if (!/lock$/.test(n)) held[n] = 1;
+    if (held.meta || held.printscreen || (held.control && held.shift)) hide();
+    else count();
+  });
+  var up = safe(function (e) {
+    var n = name(e);
+    silent = 0;
+    delete held[n];
+    flags(e);
+    // With Command down, the keyup of another key may never come.
+    if (n === 'meta') held = {};
+    if (n === 'printscreen') { hide(); wipe(); }
+    else count();
+  });
+  // A pointer that says no such key is down frees a key whose keyup was lost.
+  var move = safe(function (e) {
+    if (!on || !Object.keys(held).length) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    held = {};
+    count();
+  });
+
+  function wipe() {
+    try {
+      var p = navigator.clipboard.writeText('');
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  // Blur and focus of any window here. The page is asked a turn later:
+  // when the focus only went into a frame of the page, nobody has left,
+  // and the keys that are down still speak to us.
+  function look() {
+    if (away()) {
+      held = {};
+      if (leave()) { hide(); return; }
+    }
+    count();
+  }
+  var turn = safe(function () { setTimeout(safe(look), 0); });
+
+  // The same function is never added twice to one window or one frame,
+  // so this may run on them again and again.
+  function wire(w) {
+    var d = w.document;
+    w.addEventListener('keydown', down, true);
+    w.addEventListener('keyup', up, true);
+    w.addEventListener('pointermove', move, true);
+    w.addEventListener('pointerdown', move, true);
+    w.addEventListener('blur', turn);
+    w.addEventListener('focus', turn);
+    if (seen) seen.observe(d, { childList: true, subtree: true });
+    find(d);
+  }
+  function find(node) {
+    if (node.tagName === 'IFRAME') hook(node);
+    else if (node.getElementsByTagName) [].forEach.call(node.getElementsByTagName('iframe'), hook);
+  }
+  // A frame has a new document at each load. Another site's frame throws.
+  function hook(f) {
+    try {
+      f.addEventListener('load', loaded);
+      if (f.contentDocument) wire(f.contentWindow);
+    } catch (e) {}
+  }
+  function loaded(e) { hook(e.currentTarget); }
+
+  try {
+    if (!window.KXGUARD) window.KXGUARD = { leave: true };
+    // A page saved while blank opens with the class: take it off.
+    put();
+    if (window.MutationObserver) {
+      seen = new MutationObserver(safe(function (list) {
+        list.forEach(function (m) {
+          if (m.type === 'attributes') put();
+          else [].forEach.call(m.addedNodes, find);
+        });
+      }));
+      // The page may write its own classes on html: ours stays right.
+      seen.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+    document.addEventListener('visibilitychange', safe(look));
+    wire(window);
+  } catch (e) {}
+})();</script>
+<script>(function(){var L=[{"k": "1", "n": "Open your level"}, {"k": "2", "n": "Class and days"}, {"k": "3", "n": "School and signatures"}, {"k": "4", "n": "Your own items"}, {"k": "5", "n": "The first pupil"}, {"k": "6", "n": "Certificates that day"}, {"k": "7", "n": "Reteach, print, back up"}, {"k": "p", "n": "Video Presentation"}, {"k": "a", "n": "Advertisement"}],W=null,D=document,v=D.getElementById('v'),p=D.getElementById('p'),K='up-guide',S={d:{},s:'off'},i=0;
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 function keep(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function $(q){return Array.prototype.slice.call(D.querySelectorAll(q))}
 function subs(){$('.seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.s===S.s))});for(var j=0;j<v.textTracks.length;j++)v.textTracks[j].mode=v.textTracks[j].language===S.s?'showing':'disabled'}
 function marks(){$('.ch').forEach(function(b){var j=+b.dataset.i;b.classList.toggle('ok',!!S.d[L[j].k]&&j!==i);if(j===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
-function set(j,go){i=j;var f=L[j];v.pause();v.controls=false;p.hidden=false;$('#v track').forEach(function(t){t.remove()});v.poster=f.k+'.webp';v.src=f.k+'.mp4';
-[['en','English'],['fil','Filipino']].forEach(function(a){var t=D.createElement('track');t.kind='subtitles';t.srclang=a[0];t.label=a[1];t.src=f.k+'.'+a[0]+'.vtt';v.appendChild(t)});v.setAttribute('aria-label',f.n);marks();subs();if(go)play()}
+function set(j,go){i=j;$('.nt')[0].hidden=true;var f=L[j];v.pause();v.controls=false;p.hidden=false;$('#v track').forEach(function(t){t.remove()});v.poster=W?W[f.k].p:f.k+'.webp';v.src=W?encodeURIComponent(W[f.k].f):f.k+'.mp4';
+[['en','English'],['fil','Filipino']].forEach(function(a){var t=D.createElement('track');t.kind='subtitles';t.srclang=a[0];t.label=a[1];t.src=W?W[f.k][a[0]]:f.k+'.'+a[0]+'.vtt';v.appendChild(t)});v.setAttribute('aria-label',f.n);marks();subs();if(go)play()}
 function play(){p.hidden=true;v.controls=true;var r=v.play();if(r&&r.catch)r.catch(function(){v.controls=false;p.hidden=false})}
+v.addEventListener('error',function(){if(!W||!v.getAttribute('src'))return;if(/^https:/.test(v.src)){v.controls=false;p.hidden=false;$('.nt')[0].hidden=false;return}v.src='https://venicerodriguez.github.io/up-series/guide/'+L[i].k+'.mp4';play()});v.addEventListener('playing',function(){$('.nt')[0].hidden=true});
 p.onclick=play;v.addEventListener('ended',function(){S.d[L[i].k]=1;keep();if(i<6)set(i+1,1);else set(i,0)});v.addEventListener('loadedmetadata',subs);
 v.addEventListener('contextmenu',function(e){e.preventDefault()});
 $('.ch').forEach(function(b){b.onclick=function(){set(+b.dataset.i,1);if(innerWidth<900)D.querySelector('.film').scrollIntoView({behavior:'smooth',block:'center'})}});
 $('.seg button').forEach(function(b){b.onclick=function(){S.s=b.dataset.s;keep();subs()}});
-var m=/^#([1-7p])$/.exec(location.hash),a=0;if(m)L.forEach(function(f,j){if(f.k===m[1])a=j});else for(var j=0;j<7;j++)if(!S.d[L[j].k]){a=j;break}set(a,0)})();</script></body></html>
+var m=/^#([1-7pa])$/.exec(location.hash),a=0;if(m)L.forEach(function(f,j){if(f.k===m[1])a=j});else for(var j=0;j<7;j++)if(!S.d[L[j].k]){a=j;break}set(a,0);if(window!==parent)parent.postMessage('up-videos','*')})();</script></body></html>
